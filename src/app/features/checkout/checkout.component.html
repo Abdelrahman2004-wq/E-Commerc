@@ -1,0 +1,336 @@
+<main class="min-h-screen bg-gray-50 px-4 py-8 text-secondary sm:px-6 lg:py-10">
+  <div class="mx-auto max-w-6xl">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-gray-500">
+      <a routerLink="/home" class="hover:text-main">Home</a>
+      <span aria-hidden="true">/</span>
+      <a routerLink="/cart" class="hover:text-main">Shopping Cart</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-medium text-secondary">Checkout</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-7">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-main text-white shadow-sm">
+          <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Checkout</h1>
+      </div>
+      <p class="mt-2 text-sm text-gray-500">Complete your shipping and payment details to place your order</p>
+    </header>
+
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+
+      <!-- Left: Shipping + Payment -->
+      <div class="space-y-6 lg:col-span-2">
+
+        <!-- Shipping Address -->
+        <section
+          aria-labelledby="shipping-heading"
+          class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+        >
+          <div class="bg-gradient-to-r from-main to-green-700 px-6 py-5 text-white sm:px-8">
+            <h2 id="shipping-heading" class="flex items-center gap-3 text-lg font-semibold">
+              <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+              </svg>
+              Shipping Address
+            </h2>
+            <p class="mt-1 text-sm text-green-50">Where should we deliver your order?</p>
+          </div>
+
+          <form [formGroup]="shippingForm" class="space-y-5 p-6 sm:p-8">
+
+            <!-- City -->
+            <div>
+              <label for="checkout-city" class="mb-1.5 block text-sm font-medium text-gray-700">
+                City<span class="text-red-500">*</span>
+              </label>
+              <input
+                formControlName="city"
+                id="checkout-city"
+                type="text"
+                placeholder="Cairo"
+                class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:border-main focus:outline-none focus:ring-2 focus:ring-green-100"
+              />
+
+              @if (shippingForm.get('city')?.invalid && shippingForm.get('city')?.touched) {
+                <div class="flex p-4 mt-2 text-sm text-red-700 rounded-lg bg-red-100" role="alert">
+                  <i class="fa-solid fa-circle-info me-2 mt-0.5"></i>
+                  <div>
+                    <span class="font-medium">Warning:</span>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                      @if (shippingForm.get('city')?.hasError('required')) {
+                        <li>City is required.</li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- Details -->
+            <div>
+              <label for="checkout-details" class="mb-1.5 block text-sm font-medium text-gray-700">
+                Address Details<span class="text-red-500">*</span>
+              </label>
+              <textarea
+                formControlName="details"
+                id="checkout-details"
+                rows="3"
+                placeholder="Street name, building number, floor, apartment..."
+                class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:border-main focus:outline-none focus:ring-2 focus:ring-green-100"
+              ></textarea>
+
+              @if (shippingForm.get('details')?.invalid && shippingForm.get('details')?.touched) {
+                <div class="flex p-4 mt-2 text-sm text-red-700 rounded-lg bg-red-100" role="alert">
+                  <i class="fa-solid fa-circle-info me-2 mt-0.5"></i>
+                  <div>
+                    <span class="font-medium">Warning:</span>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                      @if (shippingForm.get('details')?.hasError('required')) {
+                        <li>Address details are required.</li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label for="checkout-phone" class="mb-1.5 block text-sm font-medium text-gray-700">
+                Phone Number<span class="text-red-500">*</span>
+              </label>
+              <input
+                formControlName="phone"
+                id="checkout-phone"
+                type="tel"
+                placeholder="01xxxxxxxxx"
+                class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:border-main focus:outline-none focus:ring-2 focus:ring-green-100"
+              />
+
+              @if (shippingForm.get('phone')?.invalid && shippingForm.get('phone')?.touched) {
+                <div class="flex p-4 mt-2 text-sm text-red-700 rounded-lg bg-red-100" role="alert">
+                  <i class="fa-solid fa-circle-info me-2 mt-0.5"></i>
+                  <div>
+                    <span class="font-medium">Warning:</span>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                      @if (shippingForm.get('phone')?.hasError('required')) {
+                        <li>Phone number is required.</li>
+                      }
+                      @if (shippingForm.get('phone')?.hasError('pattern')) {
+                        <li>Enter a valid Egyptian phone number.</li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              }
+            </div>
+
+          </form>
+        </section>
+
+        <!-- Payment Method -->
+        <section
+          aria-labelledby="payment-heading"
+          class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+        >
+          <div class="bg-gradient-to-r from-main to-green-700 px-6 py-5 text-white sm:px-8">
+            <h2 id="payment-heading" class="flex items-center gap-3 text-lg font-semibold">
+              <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2H3V6Zm0 4h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8Zm4 5v2h5v-2H7Z" />
+              </svg>
+              Payment Method
+            </h2>
+            <p class="mt-1 text-sm text-green-50">Choose how you'd like to pay</p>
+          </div>
+
+          <div class="space-y-4 p-6 sm:p-8">
+
+            <!-- Cash on Delivery -->
+            <label
+              class="flex cursor-pointer items-center gap-4 rounded-xl border-2 p-4 transition"
+              [class.border-green-400]="selectedPayment === 'cash'"
+              [class.bg-green-50/60]="selectedPayment === 'cash'"
+              [class.border-gray-200]="selectedPayment !== 'cash'"
+              [class.hover:border-green-300]="selectedPayment !== 'cash'"
+              [class.hover:bg-gray-50]="selectedPayment !== 'cash'"
+            >
+              <input
+                type="radio"
+                name="payment"
+                value="cash"
+                [checked]="selectedPayment === 'cash'"
+                (change)="selectedPayment = 'cash'"
+                class="sr-only"
+              />
+
+              <span
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-xl shadow-sm"
+                [class.bg-main]="selectedPayment === 'cash'"
+                [class.text-white]="selectedPayment === 'cash'"
+                [class.bg-gray-100]="selectedPayment !== 'cash'"
+                [class.text-gray-500]="selectedPayment !== 'cash'"
+              >
+                <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2" />
+                  <path d="M7 10h10m-9 5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </span>
+
+              <span class="min-w-0 flex-1">
+                <span
+                  class="block text-sm font-semibold"
+                  [class.text-green-700]="selectedPayment === 'cash'"
+                  [class.text-gray-800]="selectedPayment !== 'cash'"
+                >
+                  Cash on Delivery
+                </span>
+                <span class="mt-1 block text-xs text-gray-500 sm:text-sm">
+                  Pay when your order arrives at your doorstep
+                </span>
+              </span>
+
+              @if (selectedPayment === 'cash') {
+                <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-main text-white">
+                  <svg aria-hidden="true" class="h-3 w-3" viewBox="0 0 16 16" fill="none">
+                    <path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              } @else {
+                <span class="h-5 w-5 shrink-0 rounded-full border-2 border-gray-300"></span>
+              }
+            </label>
+
+            <!-- Online Payment -->
+            <label
+              class="flex cursor-pointer items-center gap-4 rounded-xl border-2 p-4 transition"
+              [class.border-green-400]="selectedPayment === 'online'"
+              [class.bg-green-50/60]="selectedPayment === 'online'"
+              [class.border-gray-200]="selectedPayment !== 'online'"
+              [class.hover:border-green-300]="selectedPayment !== 'online'"
+              [class.hover:bg-gray-50]="selectedPayment !== 'online'"
+            >
+              <input
+                type="radio"
+                name="payment"
+                value="online"
+                [checked]="selectedPayment === 'online'"
+                (change)="selectedPayment = 'online'"
+                class="sr-only"
+              />
+
+              <span
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-xl"
+                [class.bg-main]="selectedPayment === 'online'"
+                [class.text-white]="selectedPayment === 'online'"
+                [class.bg-gray-100]="selectedPayment !== 'online'"
+                [class.text-gray-500]="selectedPayment !== 'online'"
+              >
+                <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2H3V6Zm0 4h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8Zm3 4v2h5v-2H6Z" />
+                </svg>
+              </span>
+
+              <span class="min-w-0 flex-1">
+                <span
+                  class="block text-sm font-semibold"
+                  [class.text-green-700]="selectedPayment === 'online'"
+                  [class.text-gray-800]="selectedPayment !== 'online'"
+                >
+                  Pay Online
+                </span>
+                <span class="mt-1 block text-xs text-gray-500 sm:text-sm">
+                  Secure payment with Credit/Debit Card via Stripe
+                </span>
+                <span class="mt-2 flex gap-2 text-[10px] font-bold">
+                  <span class="rounded px-2 py-1 bg-blue-700 text-white">VISA</span>
+                  <span class="rounded px-2 py-1 bg-orange-400 text-white">MC</span>
+                  <span class="rounded px-2 py-1 bg-blue-500 text-white">AMEX</span>
+                </span>
+              </span>
+
+              @if (selectedPayment === 'online') {
+                <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-main text-white">
+                  <svg aria-hidden="true" class="h-3 w-3" viewBox="0 0 16 16" fill="none">
+                    <path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              } @else {
+                <span class="h-5 w-5 shrink-0 rounded-full border-2 border-gray-300"></span>
+              }
+            </label>
+
+            <!-- Security Information -->
+            <div class="flex items-center gap-4 rounded-xl bg-gradient-to-r from-green-50 to-gray-50 px-4 py-4 text-green-700">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-green-100">
+                <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5l-8-3Zm-1 14-3-3 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z" />
+                </svg>
+              </span>
+              <p class="text-xs">
+                <span class="block font-semibold">Secure &amp; Encrypted</span>
+                <span class="mt-1 block text-green-600">Your payment info is protected with 256-bit SSL encryption</span>
+              </p>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <aside aria-labelledby="summary-heading" class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm lg:sticky lg:top-6">
+        <div class="bg-gradient-to-r from-main to-green-700 px-5 py-4 text-white">
+          <h2 id="summary-heading" class="flex items-center gap-2 text-sm font-semibold">
+            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M6 8h12l1 13H5L6 8Zm3 0V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Order Summary
+          </h2>
+          <p class="mt-1 text-xs text-green-50">{{ cart().numOfCartItems ?? 0 }} items</p>
+        </div>
+
+        <div class="space-y-4 p-4 sm:p-5">
+          <dl class="space-y-3 text-xs">
+            <div class="flex items-center justify-between text-gray-600">
+              <dt>Subtotal</dt><dd class="font-medium text-secondary">{{ cart().data?.totalCartPrice ?? 0 }} EGP</dd>
+            </div>
+            <div class="flex items-center justify-between text-gray-600">
+              <dt>Shipping</dt><dd class="font-medium text-main">FREE</dd>
+            </div>
+            <div class="flex items-end justify-between border-t border-dashed border-gray-200 pt-3">
+              <dt class="font-semibold">Total</dt>
+              <dd><span class="text-lg font-bold">{{ cart().data?.totalCartPrice ?? 0 }}</span><span class="text-gray-400"> EGP</span></dd>
+            </div>
+          </dl>
+
+          @if (selectedPayment === 'cash') {
+            <button
+              type="button"
+              (click)="paidCash()"
+              class="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-main to-green-700 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-green-700/15 hover:brightness-105"
+            >
+              <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Confirm Order
+            </button>
+          } @else {
+            <button
+              type="button"
+              (click)="paidVisa()"
+              class="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-main to-green-700 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-green-700/15 hover:brightness-105 cursor-pointer"
+            >
+              <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Secure Checkout
+            </button>
+          }
+
+          <a routerLink="/cart" class="block pt-1 text-center text-xs font-medium text-main hover:text-green-700">←&nbsp; Back to Cart</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>

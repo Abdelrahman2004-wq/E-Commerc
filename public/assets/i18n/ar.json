@@ -1,0 +1,73 @@
+{
+  "HOME": {
+    "SLIDE1_TITLE": "منتجات طازجة تصلك إلى باب منزلك",
+    "OFFER": "احصل على خصم 20٪ على أول طلب",
+    "SLIDE2_TITLE": "جودة ممتازة مضمونة",
+    "FRESH_FROM_FARM": "طازجة من المزرعة إلى مائدتك",
+    "FAST_DELIVERY": "توصيل سريع ومجاني",
+    "SAME_DAY_DELIVERY": "التوصيل في نفس اليوم متاح",
+    "DELIVERY_INFO": "معلومات التوصيل",
+    "FREE_SHIPPING": "شحن مجاني",
+    "SHIPPING_THRESHOLD": "للطلبات التي تزيد عن 500 جنيه",
+    "SECURE_PAYMENT": "دفع آمن",
+    "SECURE_TRANSACTIONS": "معاملات آمنة 100٪",
+    "EASY_RETURNS": "إرجاع سهل",
+    "RETURN_POLICY": "سياسة إرجاع لمدة 14 يومًا",
+    "SUPPORT_247": "دعم على مدار الساعة",
+    "SUPPORT_TEAM": "فريق دعم متخصص",
+    "SHOP_BY": "تسوق حسب",
+    "CATEGORIES": "الفئات",
+    "DEAL_OF_DAY": "عرض اليوم",
+    "ORGANIC_FRUITS": "فواكه عضوية طازجة",
+    "ORGANIC_DISCOUNT": "احصل على خصم يصل إلى 40٪ على فواكه عضوية مختارة",
+    "OFF": "خصم",
+    "USE_CODE": "استخدم الرمز:",
+    "NEW_ARRIVALS": "وصل حديثًا",
+    "EXOTIC_VEGETABLES": "خضروات مميزة",
+    "VEGETABLE_COLLECTION": "اكتشف أحدث مجموعتنا من الخضروات الممتازة",
+    "FEATURED": "منتجات",
+    "PRODUCTS": "مميزة",
+    "NEWSLETTER": "النشرة البريدية",
+    "SUBSCRIBERS": "أكثر من 50,000 مشترك",
+    "FRESHEST_UPDATES": "أحدث المستجدات الطازجة",
+    "DELIVERED_FREE": "تصلك مجانًا",
+    "WEEKLY_CONTENT": "وصفات أسبوعية وعروض موسمية ومزايا حصرية للأعضاء.",
+    "FRESH_PICKS": "اختيارات طازجة أسبوعيًا",
+    "FREE_DELIVERY_CODES": "رموز توصيل مجاني",
+    "MEMBER_DEALS": "عروض حصرية للأعضاء",
+    "EMAIL_PLACEHOLDER": "you@example.com",
+    "SUBSCRIBE": "اشترك",
+    "UNSUBSCRIBE": "يمكنك إلغاء الاشتراك في أي وقت. بلا رسائل مزعجة.",
+    "MOBILE_APP": "تطبيق الهاتف",
+    "SHOP_FASTER": "تسوق أسرع عبر تطبيقنا",
+    "APP_DEALS": "احصل على عروض حصرية للتطبيق وخصم 15٪ على طلبك الأول.",
+    "DOWNLOAD_ON": "حمّل من",
+    "APP_STORE": "آب ستور",
+    "GET_IT_ON": "متوفر على",
+    "GOOGLE_PLAY": "جوجل بلاي",
+    "DOWNLOADS": "4.9 · أكثر من 100 ألف عملية تنزيل",
+    "CHECKOUT_SECURE": "دفع آمن 100٪",
+    "CONTACT_ANYTIME": "تواصل معنا في أي وقت"
+  },
+  "COMMON": {
+    "SHOP_NOW": "تسوق الآن",
+    "VIEW_DETAILS": "عرض التفاصيل",
+    "LEARN_MORE": "اعرف المزيد",
+    "ORDER_NOW": "اطلب الآن",
+    "EXPLORE_NOW": "اكتشف الآن"
+  },
+  "PRODUCT": {
+    "QUICK_VIEW": "عرض سريع",
+    "WISHLIST": "أضف إلى المفضلة",
+    "COMPARE": "قارن المنتج",
+    "ADD_TO_CART": "أضف إلى السلة"
+  },
+  "LANGUAGE": {
+    "SWITCH": "English",
+    "SWITCH_TO_ENGLISH": "تغيير اللغة إلى الإنجليزية",
+    "SWITCH_TO_ARABIC": "تغيير اللغة إلى العربية"
+  },
+  "CURRENCY": {
+    "EGP": "جنيه"
+  }
+}

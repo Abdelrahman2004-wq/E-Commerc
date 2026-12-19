@@ -1,0 +1,70 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-4">
+<!-- One Product Card -->
+
+@for (product of productList(); track product._id) {
+    <div class="group relative bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between w-full">
+    <!-- Product Image -->
+    <div class="relative w-full h-64 bg-gray-50 rounded-xl overflow-hidden flex items-center justify-center mb-4">
+      <img
+        [src]="product.imageCover"
+        [alt]="product.title"
+      />
+
+      <div class="absolute top-3 right-3 flex flex-col gap-2">
+        <!-- Wishlist -->
+        <button [attr.aria-label]="'PRODUCT.WISHLIST' | translate" title="{{ 'PRODUCT.WISHLIST' | translate }}" class="w-9 h-9 bg-white rounded-full shadow-md flex items-center justify-center text-gray-700 hover:text-red-500 hover:bg-gray-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </button>
+        <!-- Compare -->
+        <button [attr.aria-label]="'PRODUCT.COMPARE' | translate" title="{{ 'PRODUCT.COMPARE' | translate }}" class="w-9 h-9 bg-white rounded-full flex items-center justify-center text-gray-700 hover:text-primary hover:bg-gray-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+        <!-- Quick View -->
+        <button [routerLink]="['/product-details', product._id]  " [attr.aria-label]="'PRODUCT.QUICK_VIEW' | translate" title="{{ 'PRODUCT.QUICK_VIEW' | translate }}" class="w-9 h-9 bg-white rounded-full shadow-md flex items-center justify-center text-gray-700 hover:text-primary hover:bg-gray-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="flex flex-col gap-1 mb-4">
+      <span class="text-xs font-medium text-gray-400 uppercase tracking-wide">{{ product.category.name }}</span>
+      <h3 class="text-lg font-semibold text-gray-800 line-clamp-1">{{ product.title }}</h3>
+
+      <!-- Stars -->
+      <div class="flex items-center gap-1.5 mt-1">
+        <div class="flex text-amber-400">
+          @for (star of stars; track star) {
+            @if (star <= product.ratingsAverage) {
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            } @else {
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            }
+          }
+        </div>
+        <span class="text-xs text-gray-500 font-medium">{{ product.ratingsAverage }} ({{ product.ratingsQuantity }})</span>
+      </div>
+    </div>
+
+    <!-- Price & Add -->
+    <div class="flex items-center justify-between mt-auto pt-2">
+      <span class="text-xl font-bold text-gray-900">{{ product.price }} {{ 'CURRENCY.EGP' | translate }}</span>
+
+      <button (click)="addProduct(product._id)" type="submit" [attr.aria-label]="'PRODUCT.ADD_TO_CART' | translate" title="{{ 'PRODUCT.ADD_TO_CART' | translate }}" class="w-12 h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-200 active:scale-95">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+}
+
+</div>

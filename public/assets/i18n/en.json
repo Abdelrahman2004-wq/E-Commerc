@@ -1,0 +1,73 @@
+{
+  "HOME": {
+    "SLIDE1_TITLE": "Fresh Products Delivered to your Door",
+    "OFFER": "Get 20% off your first order",
+    "SLIDE2_TITLE": "Premium Quality Guaranteed",
+    "FRESH_FROM_FARM": "Fresh from farm to your table",
+    "FAST_DELIVERY": "Fast & Free Delivery",
+    "SAME_DAY_DELIVERY": "Same day delivery available",
+    "DELIVERY_INFO": "Delivery Info",
+    "FREE_SHIPPING": "Free Shipping",
+    "SHIPPING_THRESHOLD": "On orders over 500 EGP",
+    "SECURE_PAYMENT": "Secure Payment",
+    "SECURE_TRANSACTIONS": "100% secure transactions",
+    "EASY_RETURNS": "Easy Returns",
+    "RETURN_POLICY": "14-day return policy",
+    "SUPPORT_247": "24/7 Support",
+    "SUPPORT_TEAM": "Dedicated support team",
+    "SHOP_BY": "Shop By",
+    "CATEGORIES": "Categories",
+    "DEAL_OF_DAY": "Deal of the Day",
+    "ORGANIC_FRUITS": "Fresh Organic Fruits",
+    "ORGANIC_DISCOUNT": "Get up to 40% off on selected organic fruits",
+    "OFF": "OFF",
+    "USE_CODE": "Use code:",
+    "NEW_ARRIVALS": "New Arrivals",
+    "EXOTIC_VEGETABLES": "Exotic Vegetables",
+    "VEGETABLE_COLLECTION": "Discover our latest collection of premium vegetables",
+    "FEATURED": "Featured",
+    "PRODUCTS": "Products",
+    "NEWSLETTER": "NEWSLETTER",
+    "SUBSCRIBERS": "50,000+ subscribers",
+    "FRESHEST_UPDATES": "Get the Freshest Updates",
+    "DELIVERED_FREE": "Delivered Free",
+    "WEEKLY_CONTENT": "Weekly recipes, seasonal offers & exclusive member perks.",
+    "FRESH_PICKS": "Fresh Picks Weekly",
+    "FREE_DELIVERY_CODES": "Free Delivery Codes",
+    "MEMBER_DEALS": "Members-Only Deals",
+    "EMAIL_PLACEHOLDER": "you@example.com",
+    "SUBSCRIBE": "Subscribe",
+    "UNSUBSCRIBE": "Unsubscribe anytime. No spam, ever.",
+    "MOBILE_APP": "MOBILE APP",
+    "SHOP_FASTER": "Shop Faster on Our App",
+    "APP_DEALS": "Get app-exclusive deals & 15% off your first order.",
+    "DOWNLOAD_ON": "Download on",
+    "APP_STORE": "App Store",
+    "GET_IT_ON": "Get it on",
+    "GOOGLE_PLAY": "Google Play",
+    "DOWNLOADS": "4.9 · 100K+ downloads",
+    "CHECKOUT_SECURE": "100% secure checkout",
+    "CONTACT_ANYTIME": "Contact us anytime"
+  },
+  "COMMON": {
+    "SHOP_NOW": "Shop Now",
+    "VIEW_DETAILS": "View Details",
+    "LEARN_MORE": "Learn More",
+    "ORDER_NOW": "Order Now",
+    "EXPLORE_NOW": "Explore Now"
+  },
+  "PRODUCT": {
+    "QUICK_VIEW": "Quick view",
+    "WISHLIST": "Add to wishlist",
+    "COMPARE": "Compare product",
+    "ADD_TO_CART": "Add to cart"
+  },
+  "LANGUAGE": {
+    "SWITCH": "العربية",
+    "SWITCH_TO_ENGLISH": "Switch language to English",
+    "SWITCH_TO_ARABIC": "Switch language to Arabic"
+  },
+  "CURRENCY": {
+    "EGP": "EGP"
+  }
+}

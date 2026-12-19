@@ -1,3 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+@theme{
+    --color-main:#16A34A;
+    --color-secondary:#101828;
+}
+
+@utility container {
+    margin:auto;
+    width: 80%;
+}
+
+body{
+    font-family: "Exo", sans-serif;
+}

@@ -1,0 +1,172 @@
+<main class="min-h-screen bg-gray-50 px-4 py-8 text-secondary sm:px-6 lg:py-10">
+  <div class="mx-auto max-w-6xl">
+    <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-gray-500">
+      <a routerLink="/home" class="hover:text-main">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-medium text-secondary">Shopping Cart</span>
+    </nav>
+
+    <!-------------------Header----------------------------->
+    <header class="mb-7">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-main text-white shadow-sm">
+          <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none">
+            <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
+            <circle cx="18" cy="20" r="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Shopping Cart</h1>
+      </div>
+      <p class="mt-2 text-sm text-gray-500">
+        You have <span class="font-semibold text-main">{{ cart().data?.products?.length ?? 0 }}</span> items in your cart
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+      <section aria-label="Cart items" class="space-y-3 lg:col-span-2">
+        <!------------------Carts------------------------------->
+        @if ((cart().data?.products?.length ?? 0) > 0) {
+          @for (item of cart().data?.products ?? []; track item._id) {
+            <article class="grid grid-cols-[76px_minmax(0,1fr)] gap-4 rounded-xl border border-gray-100 bg-white p-3 shadow-sm sm:grid-cols-[82px_minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:p-4">
+              <div class="flex h-[5.125rem] w-[4.75rem] items-center justify-center rounded-lg border border-gray-100 bg-gray-50 sm:w-[82px]">
+                <img [src]="item.product.imageCover" [alt]="item.product.title" class="h-[4.75rem] w-[3.8rem] object-contain">
+              </div>
+              <div class="min-w-0">
+                <h2 class="truncate text-sm font-semibold sm:text-base">{{ item.product.title }}</h2>
+                <div class="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-gray-400">
+                  <span class="rounded-full bg-green-50 px-2 py-0.5 font-medium text-green-700">{{ item.product.category.name }}</span>
+                  <span aria-hidden="true">·</span><span>SKU: {{ item.product._id.slice(-6).toUpperCase() }}</span>
+                </div>
+                <p class="mt-2 text-sm font-bold text-main">{{ item.price }} EGP <span class="ml-1 text-[11px] font-normal text-gray-400">per unit</span></p>
+                <div class="mt-2 flex items-center gap-3">
+                  <div class="flex h-8 items-center rounded-lg border border-gray-200 text-sm">
+                    <button
+                      type="button"
+                      aria-label="Decrease quantity"
+                      [disabled]="item.count === 1"
+                      class="grid h-8 w-8 place-items-center text-gray-400 disabled:opacity-40 disabled:cursor-not-allowed"
+                      (click)="updateQuantity(item.product.id, item.count - 1)"
+                    >−</button>
+                    <span class="w-6 text-center font-medium">{{ item.count }}</span>
+                    <button
+                      type="button"
+                      aria-label="Increase quantity"
+                      class="grid h-7 w-7 place-items-center rounded-md bg-main text-white"
+                      (click)="updateQuantity(item.product.id, item.count + 1)"
+                    >+</button>
+                  </div>
+                  <span class="rounded-full bg-green-500 px-2 py-0.5 text-[9px] font-medium text-white">✓ In Stock</span>
+                </div>
+              </div>
+              <div class="col-span-2 flex items-center justify-between border-t border-gray-100 pt-3 sm:col-span-1 sm:justify-end sm:border-0 sm:pt-0">
+                <p class="text-right">
+                  <span class="block text-[10px] text-gray-400">Total</span>
+                  <span class="font-bold">{{ item.price * item.count }}</span>
+                  <span class="text-xs text-gray-400"> EGP</span>
+                </p>
+                <button
+                  type="button"
+                  (click)="removeProduct(item.product.id)"
+                  [attr.aria-label]="'Remove ' + item.product.title"
+                  class="ml-3 grid h-9 w-9 place-items-center rounded-lg border border-red-100 bg-red-50 text-red-500"
+                >
+                  <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </article>
+          }
+
+          <!-- These render ONCE, after the loop — not per item -->
+          <div class="flex items-center justify-between border-t border-gray-200 pt-4 text-xs">
+            <a routerLink="/home" class="font-medium text-main hover:text-green-700">←&nbsp; Continue Shopping</a>
+            <button type="button" (click)="clearCart()" class="inline-flex items-center gap-1.5 text-gray-400 hover:text-red-500">
+              <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Clear all items
+            </button>
+          </div>
+        } @else {
+          <div class="flex flex-col items-center justify-center py-20 text-center">
+            <span class="grid h-32 w-32 place-items-center rounded-full bg-gray-100 mb-8">
+              <svg aria-hidden="true" class="h-14 w-14 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M20 7 12 3 4 7m16 0-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                />
+              </svg>
+            </span>
+
+            <h2 class="text-xl font-bold text-gray-900">Your cart is empty</h2>
+            <p class="mt-2 max-w-xs text-sm text-gray-500">
+              Looks like you haven't added anything to your cart yet. Start exploring our products!
+            </p>
+
+            <a
+              routerLink="/home"
+              class="mt-6 inline-flex items-center gap-2 rounded-lg bg-main px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-700"
+            >
+              Start Shopping
+              <svg aria-hidden="true" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        }
+      </section>
+      <!--------------- Options--------------------->
+
+      <aside aria-labelledby="summary-heading" class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm lg:sticky lg:top-6">
+        <div class="bg-gradient-to-r from-main to-green-700 px-5 py-4 text-white">
+          <h2 id="summary-heading" class="flex items-center gap-2 text-sm font-semibold">
+            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M6 8h12l1 13H5L6 8Zm3 0V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Order Summary
+          </h2>
+          <p class="mt-1 text-xs text-green-50">{{ cart().numOfCartItems ?? 0 }} items in your cart</p>
+        </div>
+
+        <div class="space-y-4 p-4 sm:p-5">
+          <div class="flex items-center gap-3 rounded-lg bg-green-50 px-3 py-3 text-green-700">
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-green-100">
+              <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M3 7h12v11H3V7Zm12 4h4l3 3v4h-7v-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.5" fill="currentColor"/><circle cx="18.5" cy="18.5" r="1.5" fill="currentColor"/></svg>
+            </span>
+            <p class="text-xs"><span class="block font-semibold">Free Shipping!</span><span class="mt-0.5 block">You qualify for free delivery</span></p>
+          </div>
+
+          <dl class="space-y-3 text-xs">
+            <div class="flex items-center justify-between text-gray-600">
+              <dt>Subtotal</dt><dd class="font-medium text-secondary">{{ cart().data?.totalCartPrice ?? 0 }} EGP</dd>
+            </div>
+            <div class="flex items-center justify-between text-gray-600">
+              <dt>Shipping</dt><dd class="font-medium text-main">FREE</dd>
+            </div>
+            <div class="flex items-end justify-between border-t border-dashed border-gray-200 pt-3">
+              <dt class="font-semibold">Total</dt>
+              <dd><span class="text-lg font-bold">{{ cart().data?.totalCartPrice ?? 0 }}</span><span class="text-gray-400"> EGP</span></dd>
+            </div>
+          </dl>
+
+          <button type="button" class="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-gray-300 px-3 py-2.5 text-xs text-gray-600 hover:bg-gray-50">
+            <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3H4a1 1 0 0 0-1 1v5.6a2 2 0 0 0 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.4a2 2 0 0 0 0-2.8ZM7.5 8A1.5 1.5 0 1 1 7.5 5a1.5 1.5 0 0 1 0 3Z"/></svg>
+            Apply Promo Code
+          </button>
+
+        <!----------------Checkout to pay------------------------>
+          <button [routerLink]="['/checkout', cart().cartId]" type="button" class="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-main to-green-700 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-green-700/15 hover:brightness-105">
+            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Secure Checkout
+          </button>
+
+          <div class="flex items-center justify-center gap-4 text-[10px] text-gray-500">
+            <span class="flex items-center gap-1"><svg aria-hidden="true" class="h-3 w-3 text-main" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3Zm-1 13-3-3 1.4-1.4L11 12.2l3.6-3.6L16 10l-5 5Z"/></svg>Secure Payment</span>
+            <span aria-hidden="true" class="h-3 border-l border-gray-200"></span>
+            <span class="flex items-center gap-1"><svg aria-hidden="true" class="h-3 w-3 text-blue-500" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h12v12H3V6Zm12 4h3l3 3v5h-6v-8Z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>Fast Delivery</span>
+          </div>
+
+          <a routerLink="/home" class="block pt-1 text-center text-xs font-medium text-main hover:text-green-700">←&nbsp; Continue Shopping</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>

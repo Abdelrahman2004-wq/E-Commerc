@@ -1,0 +1,72 @@
+<div class="min-h-screen bg-slate-50">
+  <header class="border-b border-green-100 bg-white">
+    <div class="mx-auto w-[calc(100%-2rem)] max-w-5xl py-5">
+      <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-2 text-xs text-slate-500">
+        <a routerLink="/home" class="transition-colors hover:text-green-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-medium text-slate-700">Wishlist</span>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span class="flex size-10 items-center justify-center rounded-xl bg-rose-50 text-rose-500" aria-hidden="true">
+          <svg class="size-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="text-lg font-bold leading-tight text-slate-900">My Wishlist</h1>
+          <p class="mt-0.5 text-xs text-slate-500">5 items saved</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-[calc(100%-2rem)] max-w-5xl py-6 sm:py-8">
+    <section aria-label="Saved products" class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm shadow-slate-200/40">
+      <div class="hidden grid-cols-[minmax(0,1fr)_120px_120px_170px] items-center gap-4 border-b border-slate-100 bg-slate-50/80 px-5 py-3 text-xs font-medium text-slate-500 lg:grid">
+        <span>Product</span>
+        <span class="text-center">Price</span>
+        <span class="text-center">Status</span>
+        <span class="text-center">Actions</span>
+      </div>
+
+      <article class="grid grid-cols-2 gap-x-4 gap-y-4 border-b border-slate-100 p-4 last:border-b-0 sm:p-5 lg:grid-cols-[minmax(0,1fr)_120px_120px_170px] lg:items-center lg:gap-4">
+        <div class="col-span-2 flex min-w-0 items-center gap-3 lg:col-span-1">
+          <div class="flex size-14 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-slate-50 text-3xl" aria-hidden="true">👟</div>
+          <div class="min-w-0">
+            <h2 class="text-sm font-medium leading-5 text-slate-800">Hoops 3.0 Low Classic Vintage Shoes</h2>
+            <p class="mt-1 text-xs text-slate-400">Men's Fashion</p>
+          </div>
+        </div>
+        <div class="text-sm font-semibold text-slate-800 lg:text-center">
+          <span class="mb-1 block text-[11px] font-normal text-slate-400 lg:hidden">Price</span>
+          1,629 EGP
+        </div>
+        <div class="text-right lg:text-center">
+          <span class="mb-1 block text-[11px] font-normal text-slate-400 lg:hidden">Status</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-[10px] font-medium text-green-700">
+            <span class="size-1.5 rounded-full bg-green-500"></span>In Stock
+          </span>
+        </div>
+        <div class="col-span-2 flex items-center justify-end gap-2 lg:col-span-1">
+          <button type="button" class="inline-flex h-9 items-center gap-2 rounded-md bg-green-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.5 2H21l-2.1 8.4a2 2 0 0 1-1.9 1.6H8a2 2 0 0 1-2-1.6L3.2 2H1V0h3a1 1 0 0 1 1 .8L5.2 4Z" />
+            </svg>
+            Add to Cart
+          </button>
+          <button type="button" aria-label="Remove Hoops 3.0 Low Classic Vintage Shoes from wishlist" class="flex size-9 items-center justify-center rounded-md border border-slate-200 text-slate-400 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2">
+            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 3h6l1 2h5v2H3V5h5l1-2Zm-3 6h12l-1 12H7L6 9Zm3 2v8h2v-8H9Zm4 0v8h2v-8h-2Z" />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+    </section>
+
+    <a routerLink="/" class="mt-5 inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition-colors hover:text-green-700">
+      <span aria-hidden="true">←</span> Continue Shopping
+    </a>
+  </main>
+</div>

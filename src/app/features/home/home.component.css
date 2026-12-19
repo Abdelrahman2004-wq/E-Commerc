@@ -1,0 +1,14 @@
+.gradient-line {
+  height: 2rem;
+  width: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, #10b981, #047857);
+}
+
+.item {
+  background-image:
+    linear-gradient(to right, var(--color-main), #05df7280),
+    url(/assets/images/FreshFruit.png);
+  background-size: cover;
+  background-position: center;
+}
